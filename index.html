@@ -68,8 +68,8 @@ header p{margin:0;color:var(--muted);font-size:1.05rem}
 }
 .slot:hover .card::before,.slot:focus-within .card::before{opacity:1}
 
-.cover{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;isolation:isolate;border-radius:17px 17px 0 0;clip-path:inset(0 round 17px 17px 0 0);text-decoration:none;color:inherit}
-.cover .ph,.cover img{position:absolute;inset:0;width:100%;height:100%;transition:transform .7s var(--ease)}
+.cover{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;isolation:isolate;border-radius:17px 17px 0 0;clip-path:inset(0 round 17px 17px 0 0);contain:paint;transform:translateZ(0);text-decoration:none;color:inherit}
+.cover .ph,.cover img{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;transition:transform .7s var(--ease)}
 .cover img{object-fit:cover;display:block}
 .slot:hover .card .cover .ph,.slot:hover .card .cover img{transform:scale(1.09)}
 .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center}
@@ -106,6 +106,38 @@ header p{margin:0;color:var(--muted);font-size:1.05rem}
 @keyframes ping{
   0%{box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 26px color-mix(in srgb,var(--c2) 70%,transparent),inset 0 2px 0 rgba(255,255,255,.55),0 0 0 0 color-mix(in srgb,var(--c2) 75%,transparent)}
   80%,100%{box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 26px color-mix(in srgb,var(--c2) 70%,transparent),inset 0 2px 0 rgba(255,255,255,.55),0 0 0 24px color-mix(in srgb,var(--c2) 0%,transparent)}
+}
+
+/* ===== aviso "Em construção": faixa de ponta a ponta, amarelo e branco ===== */
+.wip{
+  position:absolute;z-index:5;left:0;right:0;top:0;pointer-events:none;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:15px 12px 9px;border-radius:0;color:#3a2400;
+  background:linear-gradient(180deg,#ffe34d 0%,#ffd000 45%,#ffb800 100%);
+  border-bottom:2px solid rgba(120,70,0,.35);
+  box-shadow:0 10px 20px -6px rgba(0,0,0,.55),0 0 24px rgba(255,200,0,.55);
+  animation:wipWipe .9s var(--ease) backwards,wipGlow 2.6s ease-in-out infinite;
+  animation-delay:calc(var(--i) * 90ms + 800ms),0s;
+  transition:transform .35s var(--ease);
+}
+.wip::before{ /* fita de obra amarela e preta no topo (parada, sem animação) */
+  content:"";position:absolute;left:0;right:0;top:0;height:6px;
+  background:repeating-linear-gradient(-45deg,#ffd000 0 7px,#2b1b00 7px 14px);
+}
+.wip-sh{ /* reflexo da esquerda para a direita */
+  position:absolute;top:0;bottom:0;left:-40%;width:28%;transform:skewX(-20deg);
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.95),transparent);
+  animation:idle 3.2s ease-in-out 1.4s infinite;
+}
+.wip svg{position:relative;width:17px;height:17px;flex:none;transform-origin:70% 70%;animation:hammer 1.3s ease-in-out infinite;stroke-width:2.6;color:#3a2400}
+.wip b{position:relative;font-family:var(--display);font-weight:800;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;line-height:1;
+  color:#3a2400;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.slot:hover .card .wip{transform:translateY(3px)}
+@keyframes wipWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-40px -40px -40px 0)}}
+@keyframes hammer{0%,100%{transform:rotate(-24deg)}45%{transform:rotate(12deg)}55%{transform:rotate(12deg)}}
+@keyframes wipGlow{
+  0%,100%{box-shadow:0 10px 20px -6px rgba(0,0,0,.55),0 0 14px rgba(255,200,0,.4)}
+  50%{box-shadow:0 10px 20px -6px rgba(0,0,0,.55),0 0 30px rgba(255,200,0,.85)}
 }
 
 .info{padding:16px 16px 18px;display:flex;flex-direction:column;gap:14px;flex:1}
@@ -166,7 +198,7 @@ header p{margin:0;color:var(--muted);font-size:1.05rem}
 footer{margin-top:56px;color:var(--muted);font-size:.9rem;animation:rise .7s var(--ease) .8s backwards}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 
-@media (max-width:480px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}.ph span{font-size:2.6rem}.bubble{display:none}.play{height:46px;padding:0 14px}.pl{font-size:1.05rem;letter-spacing:.12em;padding-left:.12em}.info{padding:12px 12px 14px}.info h2{font-size:1.1rem}}
+@media (max-width:480px){.wip{padding:12px 6px 7px;gap:5px}.wip b{font-size:.64rem;letter-spacing:.08em;-webkit-text-stroke:3.5px #000}.wip svg{width:12px;height:12px}.grid{grid-template-columns:repeat(2,1fr);gap:14px}.ph span{font-size:2.6rem}.bubble{display:none}.play{height:46px;padding:0 14px}.pl{font-size:1.05rem;letter-spacing:.12em;padding-left:.12em}.info{padding:12px 12px 14px}.info h2{font-size:1.1rem}}
 
 </style>
 </head>
@@ -191,18 +223,20 @@ const CAPAS_EMBUTIDAS = {"capas/fruitmerge.png": "data:image/webp;base64,UklGRmr
    - nome:  título que aparece na vitrine
    - link:  endereço do jogo
    - capa:  caminho da imagem (ex.: "capas/fruitmerge.png"). Se o arquivo não existir, aparece a capa provisória.
+   - wip:    coloque wip:true para mostrar o aviso amarelo "Em construção" (apague para tirar)
    - emoji / cor: usados na capa provisória e no brilho do card
 */
 const JOGOS = [
   { nome:"Fruit Merge",   link:"https://eglas1.github.io/fruitmerge/", capa:"capas/fruitmerge.png",    emoji:"🍉", cor:["#3fae49","#ffd23f"] },
   { nome:"Cosmic Veins",  link:"https://eglas1.github.io/ores/",       capa:"capas/cosmic-veins.png",  emoji:"🌌", cor:["#7a4dff","#3ee0ff"] },
-  { nome:"Abyss Arena",   link:"https://eglas1.github.io/2/",          capa:"capas/abyss-arena.png",   emoji:"🪐", cor:["#e0245e","#ff7aa8"] },
-  { nome:"Fazendinha",    link:"https://eglas1.github.io/fazendinha/", capa:"capas/fazendinha.png",    emoji:"🌾", cor:["#3f8f4f","#a6d66b"] },
+  { nome:"Abyss Arena",   link:"https://eglas1.github.io/2/",          capa:"capas/abyss-arena.png",   emoji:"🪐", cor:["#e0245e","#ff7aa8"], wip:true },
+  { nome:"Fazendinha",    link:"https://eglas1.github.io/fazendinha/", capa:"capas/fazendinha.png",    emoji:"🌾", cor:["#3f8f4f","#a6d66b"], wip:true },
   { nome:"Chico",         link:"https://eglas1.github.io/chico/",      capa:"capas/chico.png",         emoji:"🌶️", cor:["#e63946","#ffd23f"] }
 ];
 /* ========================= */
 
 const TRI = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>';
+const WRENCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
 const grid = document.getElementById("grid");
 document.getElementById("count").textContent =
   JOGOS.length + (JOGOS.length === 1 ? " jogo para jogar agora" : " jogos para jogar agora");
@@ -237,6 +271,7 @@ JOGOS.forEach((j, i) => {
     img.alt = "";
     img.loading = "lazy";
     const emb = CAPAS_EMBUTIDAS[j.capa];
+    img.onload = () => ph.remove();
     img.onerror = () => {
       if (emb && !img.dataset.f) { img.dataset.f = "1"; img.src = emb; }
       else img.remove();
@@ -251,6 +286,12 @@ JOGOS.forEach((j, i) => {
   bubble.className = "bubble";
   bubble.innerHTML = TRI;
   cover.append(shine, bubble);
+  if (j.wip) {
+    const w = document.createElement("span");
+    w.className = "wip";
+    w.innerHTML = '<span class="wip-sh"></span>' + WRENCH + '<b>Em construção</b>';
+    cover.appendChild(w);
+  }
 
   const info = document.createElement("div");
   info.className = "info";
@@ -259,7 +300,7 @@ JOGOS.forEach((j, i) => {
   const a = document.createElement("a");
   a.className = "play";
   a.href = j.link;
-  a.setAttribute("aria-label", "Jogar " + j.nome);
+  a.setAttribute("aria-label", "Jogar " + j.nome + (j.wip ? " (em construção)" : ""));
   a.innerHTML = '<span class="pl">Play</span>';
   info.append(h2, a);
 
