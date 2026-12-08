@@ -200,6 +200,52 @@ footer{margin-top:56px;color:var(--muted);font-size:.9rem;animation:rise .7s var
 
 @media (max-width:480px){.wip{padding:12px 6px 7px;gap:5px}.wip b{font-size:.64rem;letter-spacing:.08em;-webkit-text-stroke:3.5px #000}.wip svg{width:12px;height:12px}.grid{grid-template-columns:repeat(2,1fr);gap:14px}.ph span{font-size:2.6rem}.bubble{display:none}.play{height:46px;padding:0 14px}.pl{font-size:1.05rem;letter-spacing:.12em;padding-left:.12em}.info{padding:12px 12px 14px}.info h2{font-size:1.1rem}}
 
+
+/* ===== "Em breve": card apagado, faixa igual à de "Em construção" ===== */
+.slot.soon .cover,.slot.soon .play{pointer-events:none}
+.slot.soon .card{box-shadow:none}
+.slot.soon .card .cover .ph,.slot.soon .card .cover img{filter:grayscale(.85) brightness(.55)}
+.slot.soon .info{opacity:.5;filter:grayscale(.8)}
+.slot.soon .play{animation:none}
+.slot.soon .bubble,.slot.soon .shine{display:none}
+.slot.soon:hover .card .cover img,.slot.soon:hover .card .cover .ph,.slot.soon:hover .card .ph span{transform:none}
+.slot.soon:hover .card .cover::before,.slot.soon:hover .card .cover::after{opacity:0}
+.wip.soon svg{animation:none;transform:none}
+
+/* ===== console (F2) ===== */
+#con{position:fixed;inset:0;z-index:100;background:rgba(10,6,24,.78);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:24px 14px;overflow-y:auto}
+#con[hidden]{display:none}
+.cbox{width:100%;max-width:640px;background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);animation:rise .35s var(--ease) backwards}
+.cbox.cmini{max-width:340px;margin-top:18vh}
+.chead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.chead b{font-family:var(--display);font-size:1.4rem;font-weight:800;color:var(--accent)}
+.cx{background:none;border:0;color:var(--muted);font-size:1.8rem;line-height:1;cursor:pointer;padding:0 6px}
+.cx:hover{color:#fff}
+.cbox h3{font-family:var(--display);font-size:1.05rem;margin:22px 0 10px;color:var(--text);letter-spacing:.02em}
+.cbox label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:10px}
+.cbox input[type=text],.cbox input[type=password],.cbox input[type=url],.cbox select,.cbox input:not([type]){width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#17132a;color:var(--text);font:inherit;font-size:.95rem}
+.cbox input[type=file]{width:100%;margin-top:4px;color:var(--muted);font-size:.85rem}
+.cbox input:focus,.cbox select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.crow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.crow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.cbox input[type=color]{width:100%;height:42px;margin-top:4px;padding:2px;border-radius:10px;border:1px solid var(--line);background:#17132a;cursor:pointer}
+.cbtn{border:0;border-radius:999px;padding:11px 20px;font-family:var(--display);font-weight:800;font-size:1rem;cursor:pointer;color:var(--accent-ink);background:linear-gradient(110deg,#ffe27a,#ffb347);box-shadow:inset 0 -3px 0 rgba(110,20,110,.28)}
+.cbtn:hover{filter:brightness(1.07)}
+.cbtn.sec{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:none}
+.cbtn.red{background:#e0245e;color:#fff;box-shadow:none}
+.cerr{min-height:1.2em;margin:6px 0;color:#ff8da8;font-size:.85rem}
+.cok{color:#8be59b}
+.cprev{display:none;width:64px;height:64px;border-radius:10px;object-fit:cover;margin:4px 0 8px;border:1px solid var(--line)}
+.clist{display:flex;flex-direction:column;gap:8px}
+.citem{display:grid;grid-template-columns:44px 1fr auto auto;gap:10px;align-items:center;padding:8px;border-radius:12px;background:#17132a;border:1px solid var(--line)}
+.citem .th{width:44px;height:44px;border-radius:8px;object-fit:cover;display:grid;place-items:center;font-size:1.4rem}
+.citem .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.citem select{width:auto;margin:0;padding:7px 8px;font-size:.82rem}
+.citem .del{border:0;background:#e0245e;color:#fff;border-radius:8px;padding:8px 10px;cursor:pointer;font-weight:700;font-size:.8rem}
+.cfoot{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cnote{font-size:.78rem;color:var(--muted);margin:12px 0 0}
+#cexp{width:100%;min-height:140px;margin-top:10px;padding:10px;border-radius:10px;border:1px solid var(--line);background:#0f0b1f;color:#d9d2f5;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace}
+@media (max-width:480px){.citem{grid-template-columns:40px 1fr auto}.citem .del{grid-column:2/4}.crow3{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -224,6 +270,8 @@ const CAPAS_EMBUTIDAS = {"capas/fruitmerge.png": "data:image/webp;base64,UklGRmr
    - link:  endereço do jogo
    - capa:  caminho da imagem (ex.: "capas/fruitmerge.png"). Se o arquivo não existir, aparece a capa provisória.
    - wip:    coloque wip:true para mostrar o aviso amarelo "Em construção" (apague para tirar)
+   - soon:   coloque soon:true para o card ficar apagado com a faixa "Em breve"
+   - Dica: aperte F2 (senha 2244) para adicionar/apagar jogos e mudar a situação sem mexer no código
    - emoji / cor: usados na capa provisória e no brilho do card
 */
 const JOGOS = [
@@ -237,94 +285,126 @@ const JOGOS = [
 
 const TRI = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>';
 const WRENCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
+const CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 const grid = document.getElementById("grid");
-document.getElementById("count").textContent =
-  JOGOS.length + (JOGOS.length === 1 ? " jogo para jogar agora" : " jogos para jogar agora");
+const countEl = document.getElementById("count");
 
-JOGOS.forEach((j, i) => {
-  const li = document.createElement("li");
-  li.className = "slot";
-  const card = document.createElement("div");
-  card.className = "card";
-  li.style.setProperty("--i", i);
-  li.style.setProperty("--c1", j.cor[0]);
-  li.style.setProperty("--c2", j.cor[1]);
+/* ====== alterações feitas pelo console (F2): ficam salvas neste navegador ====== */
+const LS = "jogos_console_v1";
+function lerEstado() {
+  try {
+    const s = JSON.parse(localStorage.getItem(LS));
+    if (s && typeof s === "object") return { extras: s.extras || [], removidos: s.removidos || [], status: s.status || {} };
+  } catch (e) {}
+  return { extras: [], removidos: [], status: {} };
+}
+let estado = lerEstado();
+function salvarEstado() {
+  try { localStorage.setItem(LS, JSON.stringify(estado)); return true; } catch (e) { return false; }
+}
+function listaJogos() {
+  const base = JOGOS.map(j => Object.assign({}, j, { key: j.nome + "|" + j.link, extra: false }));
+  const ex = estado.extras.map(j => Object.assign({}, j, { extra: true }));
+  return base.concat(ex)
+    .filter(j => !estado.removidos.includes(j.key))
+    .map(j => {
+      const st = (j.key in estado.status) ? estado.status[j.key] : (j.soon ? "soon" : j.wip ? "wip" : "");
+      return Object.assign({}, j, { wip: st === "wip", soon: st === "soon", st: st });
+    });
+}
 
-  const cover = document.createElement("a");
-  cover.className = "cover";
-  cover.href = j.link;
-  cover.tabIndex = -1;
-  cover.setAttribute("aria-hidden", "true");
+function render() {
+  grid.innerHTML = "";
+  const lista = listaJogos();
+  const prontos = lista.filter(j => !j.soon).length;
+  const breve = lista.length - prontos;
+  countEl.textContent = prontos + (prontos === 1 ? " jogo para jogar agora" : " jogos para jogar agora") +
+    (breve ? " · " + breve + " em breve" : "");
 
-  const ph = document.createElement("div");
-  ph.className = "ph";
-  ph.style.background = "linear-gradient(160deg," + j.cor[0] + "," + j.cor[1] + ")";
-  const em = document.createElement("span");
-  em.textContent = j.emoji;
-  const tt = document.createElement("b");
-  tt.textContent = j.nome;
-  ph.append(em, tt);
-  cover.appendChild(ph);
+  lista.forEach((j, i) => {
+    const li = document.createElement("li");
+    li.className = "slot" + (j.soon ? " soon" : "");
+    const card = document.createElement("div");
+    card.className = "card";
+    li.style.setProperty("--i", i);
+    li.style.setProperty("--c1", j.cor[0]);
+    li.style.setProperty("--c2", j.cor[1]);
 
-  if (j.capa) {
-    const img = document.createElement("img");
-    img.alt = "";
-    img.loading = "lazy";
-    const emb = CAPAS_EMBUTIDAS[j.capa];
-    img.onload = () => ph.remove();
-    img.onerror = () => {
-      if (emb && !img.dataset.f) { img.dataset.f = "1"; img.src = emb; }
-      else img.remove();
-    };
-    img.src = j.capa;
-    cover.appendChild(img);
-  }
+    const cover = document.createElement("a");
+    cover.className = "cover";
+    cover.href = j.link;
+    cover.tabIndex = -1;
+    cover.setAttribute("aria-hidden", "true");
 
-  const shine = document.createElement("span");
-  shine.className = "shine";
-  const bubble = document.createElement("span");
-  bubble.className = "bubble";
-  bubble.innerHTML = TRI;
-  cover.append(shine, bubble);
-  if (j.wip) {
-    const w = document.createElement("span");
-    w.className = "wip";
-    w.innerHTML = '<span class="wip-sh"></span>' + WRENCH + '<b>Em construção</b>';
-    cover.appendChild(w);
-  }
+    const ph = document.createElement("div");
+    ph.className = "ph";
+    ph.style.background = "linear-gradient(160deg," + j.cor[0] + "," + j.cor[1] + ")";
+    const em = document.createElement("span");
+    em.textContent = j.emoji;
+    const tt = document.createElement("b");
+    tt.textContent = j.nome;
+    ph.append(em, tt);
+    cover.appendChild(ph);
 
-  const info = document.createElement("div");
-  info.className = "info";
-  const h2 = document.createElement("h2");
-  h2.textContent = j.nome;
-  const a = document.createElement("a");
-  a.className = "play";
-  a.href = j.link;
-  a.setAttribute("aria-label", "Jogar " + j.nome + (j.wip ? " (em construção)" : ""));
-  a.innerHTML = '<span class="pl">Play</span>';
-  info.append(h2, a);
+    if (j.capa) {
+      const img = document.createElement("img");
+      img.alt = "";
+      img.loading = "lazy";
+      const emb = CAPAS_EMBUTIDAS[j.capa];
+      img.onload = () => ph.remove();
+      img.onerror = () => {
+        if (emb && !img.dataset.f) { img.dataset.f = "1"; img.src = emb; }
+        else img.remove();
+      };
+      img.src = j.capa;
+      cover.appendChild(img);
+    }
 
-  card.append(cover, info);
-  li.append(card);
-  grid.appendChild(li);
+    const shine = document.createElement("span");
+    shine.className = "shine";
+    const bubble = document.createElement("span");
+    bubble.className = "bubble";
+    bubble.innerHTML = TRI;
+    cover.append(shine, bubble);
+    if (j.wip || j.soon) {
+      const w = document.createElement("span");
+      w.className = "wip" + (j.soon ? " soon" : "");
+      w.innerHTML = '<span class="wip-sh"></span>' + (j.soon ? CLOCK : WRENCH) + '<b>' + (j.soon ? "Em breve" : "Em construção") + '</b>';
+      cover.appendChild(w);
+    }
 
-  /* ondas ao clicar no botão */
-  a.addEventListener("pointerdown", e => {
-    const r = a.getBoundingClientRect();
-    const size = Math.max(r.width, r.height) * 2;
-    const s = document.createElement("span");
-    s.className = "ripple";
-    s.style.width = s.style.height = size + "px";
-    s.style.left = (e.clientX - r.left - size / 2) + "px";
-    s.style.top = (e.clientY - r.top - size / 2) + "px";
-    a.appendChild(s);
-    setTimeout(() => s.remove(), 650);
-  });
+    const info = document.createElement("div");
+    info.className = "info";
+    const h2 = document.createElement("h2");
+    h2.textContent = j.nome;
+    const a = document.createElement("a");
+    a.className = "play";
+    a.href = j.link;
+    a.setAttribute("aria-label", "Jogar " + j.nome + (j.wip ? " (em construção)" : "") + (j.soon ? " (em breve)" : ""));
+    if (j.soon) { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); cover.removeAttribute("href"); }
+    a.innerHTML = '<span class="pl">Play</span>';
+    info.append(h2, a);
 
-  /* inclinação 3D e brilho que segue o mouse (só com mouse) */
-  {
+    card.append(cover, info);
+    li.append(card);
+    grid.appendChild(li);
+
+    /* ondas ao clicar no botão */
+    a.addEventListener("pointerdown", e => {
+      const r = a.getBoundingClientRect();
+      const size = Math.max(r.width, r.height) * 2;
+      const s = document.createElement("span");
+      s.className = "ripple";
+      s.style.width = s.style.height = size + "px";
+      s.style.left = (e.clientX - r.left - size / 2) + "px";
+      s.style.top = (e.clientY - r.top - size / 2) + "px";
+      a.appendChild(s);
+      setTimeout(() => s.remove(), 650);
+    });
+
+    /* inclinação 3D e brilho que segue o mouse (só com mouse) */
     li.addEventListener("pointermove", e => {
-      if (e.pointerType !== "mouse") return;
+      if (e.pointerType !== "mouse" || j.soon) return;
       const r = li.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width;
       const y = (e.clientY - r.top) / r.height;
@@ -338,8 +418,189 @@ JOGOS.forEach((j, i) => {
       card.style.setProperty("--rx", "0deg");
       card.style.setProperty("--ry", "0deg");
     });
-  }
+  });
+}
+render();
+
+/* ====== CONSOLE: aperte F2 (no celular: toque 5 vezes no título) ====== */
+const SENHA = "2244";
+const con = document.createElement("div");
+con.id = "con";
+con.hidden = true;
+document.body.appendChild(con);
+let logado = false;
+
+function abrirConsole() { con.hidden = false; document.body.style.overflow = "hidden"; logado ? painel() : login(); }
+function fecharConsole() { con.hidden = true; document.body.style.overflow = ""; }
+document.addEventListener("keydown", e => {
+  if (e.key === "F2") { e.preventDefault(); con.hidden ? abrirConsole() : fecharConsole(); }
+  else if (e.key === "Escape" && !con.hidden) fecharConsole();
 });
+con.addEventListener("mousedown", e => { if (e.target === con) fecharConsole(); });
+{
+  let toques = 0, t0 = 0;
+  document.querySelector("h1").addEventListener("click", () => {
+    const agora = Date.now();
+    toques = agora - t0 > 2000 ? 1 : toques + 1;
+    t0 = agora;
+    if (toques >= 5) { toques = 0; abrirConsole(); }
+  });
+}
+
+function login() {
+  con.innerHTML = '<div class="cbox cmini"><div class="chead"><b>Console</b><button class="cx" type="button" id="cfechar" aria-label="Fechar">×</button></div>' +
+    '<label>Senha<input type="password" id="csenha" inputmode="numeric" autocomplete="off"></label>' +
+    '<p class="cerr" id="cerr"></p><button class="cbtn" type="button" id="centrar">Entrar</button></div>';
+  const inp = con.querySelector("#csenha");
+  const entrar = () => {
+    if (inp.value === SENHA) { logado = true; painel(); }
+    else { con.querySelector("#cerr").textContent = "Senha incorreta."; inp.value = ""; inp.focus(); }
+  };
+  con.querySelector("#centrar").onclick = entrar;
+  con.querySelector("#cfechar").onclick = fecharConsole;
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") entrar(); });
+  inp.focus();
+}
+
+function lerImagem(file) {
+  return new Promise((ok, falha) => {
+    const fr = new FileReader();
+    fr.onerror = () => falha();
+    fr.onload = () => {
+      const im = new Image();
+      im.onerror = () => falha();
+      im.onload = () => {
+        const S = 480, c = document.createElement("canvas");
+        c.width = c.height = S;
+        const m = Math.min(im.width, im.height);
+        c.getContext("2d").drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, S, S);
+        let d = c.toDataURL("image/webp", .82);
+        if (d.indexOf("data:image/webp") !== 0) d = c.toDataURL("image/jpeg", .85);
+        ok(d);
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+
+function painel() {
+  con.innerHTML =
+    '<div class="cbox"><div class="chead"><b>Console de jogos</b><button class="cx" type="button" id="cfechar" aria-label="Fechar">×</button></div>' +
+    '<h3>➕ Adicionar jogo</h3>' +
+    '<label>Nome<input type="text" id="fnome" autocomplete="off"></label>' +
+    '<label>Link do jogo<input type="url" id="flink" placeholder="https://eglas1.github.io/meujogo/" autocomplete="off"></label>' +
+    '<label>Imagem do jogo (arquivo)<input type="file" id="farq" accept="image/*"></label>' +
+    '<img class="cprev" id="fprev" alt="">' +
+    '<label>…ou link da imagem<input type="text" id="furl" placeholder="capas/meujogo.png ou https://…" autocomplete="off"></label>' +
+    '<div class="crow3"><label>Cor do tema 1<input type="color" id="fc1" value="#7a4dff"></label>' +
+    '<label>Cor do tema 2<input type="color" id="fc2" value="#3ee0ff"></label>' +
+    '<label>Emoji<input type="text" id="femoji" value="🎮" maxlength="4"></label></div>' +
+    '<label>Situação<select id="fst"><option value="">Normal</option><option value="wip">Em construção</option><option value="soon">Em breve</option></select></label>' +
+    '<p class="cerr" id="cmsg"></p><button class="cbtn" type="button" id="fadd">Adicionar jogo</button>' +
+    '<h3>🎮 Jogos na vitrine</h3><div class="clist" id="clist"></div>' +
+    '<div class="cfoot"><button class="cbtn sec" type="button" id="cexpb">Exportar código</button><button class="cbtn sec" type="button" id="creset">Desfazer alterações</button></div>' +
+    '<textarea id="cexp" readonly hidden></textarea>' +
+    '<p class="cnote">As alterações ficam salvas só neste navegador. Para valerem para todo mundo, use “Exportar código” e cole no lugar da lista <code>JOGOS</code> do index.html.</p></div>';
+
+  const $ = id => con.querySelector("#" + id);
+  const msg = (t, ok) => { const m = $("cmsg"); m.textContent = t; m.className = "cerr" + (ok ? " cok" : ""); };
+  let capaTmp = "";
+
+  $("cfechar").onclick = fecharConsole;
+  $("farq").onchange = async e => {
+    const f = e.target.files[0];
+    capaTmp = "";
+    $("fprev").style.display = "none";
+    if (!f) return;
+    try {
+      capaTmp = await lerImagem(f);
+      $("fprev").src = capaTmp;
+      $("fprev").style.display = "block";
+      msg("");
+    } catch (x) { msg("Não consegui ler essa imagem."); }
+  };
+
+  $("fadd").onclick = () => {
+    const nome = $("fnome").value.trim();
+    let link = $("flink").value.trim();
+    if (!nome) return msg("Coloque o nome do jogo.");
+    if (!link) return msg("Coloque o link do jogo.");
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(link)) link = "https://" + link;
+    const id = "x" + Date.now().toString(36);
+    const st = $("fst").value;
+    estado.extras.push({
+      key: id, nome: nome, link: link,
+      capa: capaTmp || $("furl").value.trim(),
+      emoji: $("femoji").value.trim() || "🎮",
+      cor: [$("fc1").value, $("fc2").value]
+    });
+    if (st) estado.status[id] = st;
+    if (!salvarEstado()) {
+      estado.extras.pop(); delete estado.status[id];
+      return msg("Não coube na memória do navegador. Use uma imagem menor ou o link da imagem.");
+    }
+    render();
+    painel();
+    con.querySelector("#cmsg").textContent = "“" + nome + "” adicionado!";
+    con.querySelector("#cmsg").className = "cerr cok";
+  };
+
+  function listar() {
+    const box = $("clist");
+    box.innerHTML = "";
+    const lista = listaJogos();
+    if (!lista.length) { box.textContent = "Nenhum jogo na vitrine."; return; }
+    lista.forEach(j => {
+      const row = document.createElement("div");
+      row.className = "citem";
+      let th;
+      if (j.capa) { th = document.createElement("img"); th.src = j.capa; th.alt = ""; th.onerror = () => { th.removeAttribute("src"); th.style.background = "linear-gradient(160deg," + j.cor[0] + "," + j.cor[1] + ")"; }; }
+      else { th = document.createElement("div"); th.textContent = j.emoji; }
+      th.className = "th";
+      th.style.background = "linear-gradient(160deg," + j.cor[0] + "," + j.cor[1] + ")";
+      const nm = document.createElement("div");
+      nm.className = "nm";
+      nm.textContent = j.nome;
+      const sel = document.createElement("select");
+      sel.innerHTML = '<option value="">Normal</option><option value="wip">Em construção</option><option value="soon">Em breve</option>';
+      sel.value = j.st;
+      sel.onchange = () => { estado.status[j.key] = sel.value; salvarEstado(); render(); };
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "del";
+      del.textContent = "Apagar";
+      del.onclick = () => {
+        if (!confirm("Apagar “" + j.nome + "” da vitrine?")) return;
+        if (j.extra) { estado.extras = estado.extras.filter(x => x.key !== j.key); }
+        else { estado.removidos.push(j.key); }
+        delete estado.status[j.key];
+        salvarEstado(); render(); listar();
+      };
+      row.append(th, nm, sel, del);
+      box.appendChild(row);
+    });
+  }
+  listar();
+
+  $("cexpb").onclick = () => {
+    const ta = $("cexp");
+    ta.value = listaJogos().map(j =>
+      "  { nome:" + JSON.stringify(j.nome) + ", link:" + JSON.stringify(j.link) +
+      ", capa:" + JSON.stringify(j.capa || "") + ", emoji:" + JSON.stringify(j.emoji) +
+      ", cor:" + JSON.stringify(j.cor) + (j.wip ? ", wip:true" : "") + (j.soon ? ", soon:true" : "") + " }"
+    ).join(",\n");
+    ta.hidden = false;
+    ta.focus(); ta.select();
+    try { document.execCommand("copy"); msg("Código copiado. Cole dentro de const JOGOS = [ … ].", true); } catch (e) {}
+  };
+  $("creset").onclick = () => {
+    if (!confirm("Desfazer tudo que foi feito pelo console (jogos adicionados, apagados e situações)?")) return;
+    estado = { extras: [], removidos: [], status: {} };
+    try { localStorage.removeItem(LS); } catch (e) {}
+    render(); painel();
+  };
+}
 </script>
 </body>
 </html>
